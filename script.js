@@ -89,7 +89,7 @@ const partLinks=()=>'<div class="filters">'+['albumes','remixes'].map((s,j)=>'<a
 const fields=i=>{const [y,,,label,format]=albums[i];return '<dl>'+[['Año|Year',y],['Sello|Label',T(label)],['Formato|Format',format],['Catálogo|Catalog',records[i]]].filter(x=>x[1]).map(([k,v])=>'<div><dt>'+T(k)+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'}
 const listen=i=>{const u=albums[i][5];return '<a class="go"'+ext(u)+'>'+T(u===24?'Escuchar en Internet Archive|Listen on Internet Archive':[13,18,22].includes(u)?'Escuchar en Bandcamp|Listen on Bandcamp':'Ver en Static Discos|View on Static Discos')+'</a>'}
 const around=i=>'<div class="filters"><a href="'+to('discografia')+'">'+T('Todos los discos|All releases')+'</a><a href="'+to(slugs[(i+1)%8])+'">'+T('Siguiente disco|Next release')+'</a></div>'
-const contactList=()=>'<div class="contact"><button type="button" class="mail">'+T('Copiar correo electrónico|Copy email address')+'</button>'+social.map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+n+'</a>').join('')+'<div class="copied" role="status" aria-live="polite"></div></div>'
+const contactList=()=>'<div class="contact"><button type="button" class="mail">Email</button>'+social.map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+n+'</a>').join('')+'<div class="copied" role="status" aria-live="polite"></div></div>'
 let timer
 async function copyMail(){
 const s=$('.copied');clearTimeout(timer);s.textContent='';let ok=false
