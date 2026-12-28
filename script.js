@@ -75,7 +75,7 @@ const social=[['Bandcamp','https://guevara.bandcamp.com/'],['Instagram','https:/
 const discs=()=>albums.map(([y,title,artist,label,format,u],i)=>({i,y,title,artist,label:T(label),format,u,k:covers[i],cat:records[i],href:to(slugs[i]),kind:'a'}))
 const guests=()=>collab.map(([y,title,artist,u],i)=>({i,y,title,artist,label:formats[i],u,k:extras[i],kind:'r'}))
 const studioRows=()=>{const o=[['','Todos|All'],['mezcla','Mezcla|Mixing'],['mastering','Mastering']]
-if(!o.some(x=>x[0]===tag))tag=''
+tag=''
 return {options:o,rows:credits.filter(c=>tag==='mezcla'?c[2]!==master:tag==='mastering'?c[2]!==mix:true).map(([y,title,r,u])=>({y,title,role:T(r),u,mix:r!==master,mas:r!==mix,k:u===33?spaceArt:u===34?extras[13]:u===35?extras[14]:covers[albums.findIndex(a=>a[5]===u)]}))}}
 const filters=()=>'<div class="filters">'+studioRows().options.map(([k,v])=>'<a '+(tag===k?'aria-current="true" ':'')+'href="'+to('estudio'+(k?'-'+k:''))+'" data-t="'+T(v)+'">'+T(v)+'</a>').join('')+'</div>'
 const nav=()=>'<nav aria-label="'+T('Secciones|Sections')+'">'+menu.map((s,j)=>'<a '+(s===section?'aria-current="page" ':'')+'href="'+to(s)+'" data-t="'+T(labels[j])+'">'+T(labels[j])+'</a>').join('')+'</nav>'
@@ -134,7 +134,7 @@ else if(section==='estudio'){const S=[20,19,19,19,19,16,16,16,16,16,16]
 b='<div class="f">'+studioRows().rows.map((r,j)=>c(S[j],r.k,r.u,'<h2>'+r.title+'</h2><span class="m">'+r.role+'</span><span class="m">'+r.y+'</span>')).join('')+'</div>'}
 else if(section==='video')b='<div class="f">'+movies.map(([n,s,u,k],j)=>'<a class="c w1" style="--s:'+(j?47:49)+'" href="'+u+'" target="_blank" rel="noopener">'+pic(k)+'<h2>'+n+'</h2><span class="m">'+s+'</span></a>').join('')+'</div>'
 else b='<div class="g">'+contactList()+'</div>'
-const f=rel>=0?around(rel):section==='estudio'?filters():''
+const f=rel>=0?around(rel):''
 return '<div class="p6"><header class="g"><div class="who">'+brand()+sub()+'</div>'+nav()+f+lang()+'</header><main>'+h1('sr')+b+'</main>'+foot()+'</div>'}}
 
 onhashchange=render;render()
