@@ -36,7 +36,6 @@ body{background:var(--bg);color:var(--ink);font:400 clamp(16px,1.4vw,28px)/1.2 "
 .pt{grid-column:span 12}
 .p6 dl{margin:1.2em 0}.p6 dl div{display:grid;grid-template-columns:6em 1fr}
 .p6 .contact{display:grid;justify-items:start;grid-column:8/span 10}.copied{margin-top:1.2em;min-height:1.2em}
-.hd6{margin-bottom:1.2em}.hd6 span{display:block}
 .p6 footer{padding-top:3em}
 @media(max-width:820px){
 .p6 header{margin-bottom:2.4em;display:grid;grid-template-columns:1fr auto;gap:0 16px}.p6 header>*{grid-column:1/-1!important}.p6 header .who{grid-column:1!important}.p6 header .lang{grid-area:1/2!important}

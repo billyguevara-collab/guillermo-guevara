@@ -131,7 +131,7 @@ const g=(id,n,l,S)=>'<section id="'+id+'"><h2>'+T(parts[n])+'</h2><div class="f"
 b=g('albumes',0,discs(),j=>[25,24,24,23,20,19,19,19][j])+g('remixes',1,guests(),j=>j<6?16:j<11?14:13)}
 else if(section==='bio')b='<div class="g"><div class="pt">'+pic(portrait,'Guillermo Guevara','class="w"')+'</div><div class="b6">'+bio.map(x=>'<p>'+T(x)+'</p>').join('')+'</div></div>'
 else if(section==='estudio'){const S=[20,19,19,19,19,16,16,16,16,16,16]
-b='<div class="hd6"><span>'+T('Artista y obra|Artist and release')+'</span><span>'+T('Crédito|Credit')+'</span><span>'+T('Año|Year')+'</span></div><div class="f">'+studioRows().rows.map((r,j)=>c(S[j],r.k,r.u,'<h2>'+r.title+'</h2><span class="m">'+r.role+'</span><span class="m">'+r.y+'</span>')).join('')+'</div>'}
+b='<div class="f">'+studioRows().rows.map((r,j)=>c(S[j],r.k,r.u,'<h2>'+r.title+'</h2><span class="m">'+r.role+'</span><span class="m">'+r.y+'</span>')).join('')+'</div>'}
 else if(section==='video')b='<div class="f">'+movies.map(([n,s,u,k],j)=>'<a class="c w1" style="--s:'+(j?47:49)+'" href="'+u+'" target="_blank" rel="noopener">'+pic(k)+'<h2>'+n+'</h2><span class="m">'+s+'</span></a>').join('')+'</div>'
 else b='<div class="g">'+contactList()+'</div>'
 const f=rel>=0?around(rel):section==='discografia'?partLinks():section==='estudio'?filters():''
