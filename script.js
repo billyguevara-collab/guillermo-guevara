@@ -48,8 +48,8 @@ const formats=['Static Discos · Digital','Static Discos · 12″','Static Disco
 const movies=[["Kampion \u2014 Flash", "YouTube", "https://www.youtube.com/watch?v=yDP1IJoe3eU", "m0"], ["Guevara \u2014 Sublunar", "Vimeo", "https://vimeo.com/350654528", "m1"]]
 const portrait="por"
 const spaceArt='spa'
-const menu=['noticias','discografia','bio','estudio','video','contacto']
-const labels=['Noticias|News','Discografía|Discography','Bio','Mezcla y mastering|Mix & mastering','Video','Contacto|Contact']
+const menu=['noticias','bio','discografia','estudio','video','contacto']
+const labels=['Noticias|News','Bio','Discografía|Discography','Mezcla y mastering|Mix & mastering','Video','Contacto|Contact']
 const records=['','', '', 'STA103','STA070','STA018','FILTRO.008','STA003']
 
 const $=q=>document.querySelector(q),email='billyguevara@gmail.com'
