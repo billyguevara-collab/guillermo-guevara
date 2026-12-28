@@ -58,3 +58,5 @@ body{background:var(--bg);color:var(--ink);font:400 clamp(16px,1.4vw,28px)/1.2 "
 @supports(text-box:trim-start cap alphabetic){[data-page=bio] .b6 p:first-child{margin-top:0;text-box:trim-start cap alphabetic}}}
 @media(min-width:821px) and (max-width:1100px){.p6 header nav{grid-column:span 9}.p6 header .filters{grid-column:17/span 5}}
 .p6 footer{text-align:center;font-size:max(12px,.7em)}
+@media(min-width:600px){[data-page=discografia] .f .c{width:calc((100% + 16px)/4 - 16.05px)}}
+@media(min-width:600px) and (max-width:820px){[data-page=discografia] .f{column-gap:16px}}

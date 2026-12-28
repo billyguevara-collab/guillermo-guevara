@@ -128,7 +128,7 @@ b='<div class="f">'+stories().map((s,j)=>j?c(S[j],s.k,s.id,'<h2>'+s.title+'</h2>
 :el(s.id,'c w1 lead6',pic(s.k,T(lead.alt))+'<div><h2>'+lead.who+'<br>'+T(lead.what)+'</h2><span class="m">'+s.date+'</span><p>'+lead.place+'<br>'+T(lead.photo)+'</p></div><div><p>'+T(lead.text)+'</p><p>'+T(lead.go)+'</p></div>','style="--s:25"')).join('')+'</div>'}
 else if(section==='discografia'){
 const g=(id,n,l,S)=>'<section id="'+id+'"><h2>'+T(parts[n])+'</h2><div class="f">'+l.map((d,j)=>c(S(j),d.k,d.u,'<h3>'+d.title+'</h3><span class="m">'+d.artist+'</span><span class="m">'+d.label+(d.format?' · '+d.format:'')+'</span>'+(d.cat?'<span class="m">'+d.cat+'</span>':'')+'<span class="m">'+d.y+'</span>',d.href)).join('')+'</div></section>'
-b=g('albumes',0,discs(),j=>[25,24,24,23,20,19,19,19][j])+g('remixes',1,guests(),j=>j<6?16:j<11?14:13)}
+b=g('albumes',0,discs(),()=>24)+g('remixes',1,guests(),()=>24)}
 else if(section==='bio')b='<div class="g"><div class="pt">'+pic(portrait,'Guillermo Guevara','class="w"')+'</div><div class="b6">'+bio.map(x=>'<p>'+T(x)+'</p>').join('')+'</div></div>'
 else if(section==='estudio'){const S=[20,19,19,19,19,16,16,16,16,16,16]
 b='<div class="f">'+studioRows().rows.map((r,j)=>c(S[j],r.k,r.u,'<h2>'+r.title+'</h2><span class="m">'+r.role+'</span><span class="m">'+r.y+'</span>')).join('')+'</div>'}
