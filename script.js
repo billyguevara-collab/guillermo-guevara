@@ -134,7 +134,7 @@ else if(section==='estudio'){const S=[20,19,19,19,19,16,16,16,16,16,16]
 b='<div class="f">'+studioRows().rows.map((r,j)=>c(S[j],r.k,r.u,'<h2>'+r.title+'</h2><span class="m">'+r.role+'</span><span class="m">'+r.y+'</span>')).join('')+'</div>'}
 else if(section==='video')b='<div class="f">'+movies.map(([n,s,u,k],j)=>'<a class="c w1" style="--s:'+(j?47:49)+'" href="'+u+'" target="_blank" rel="noopener">'+pic(k)+'<h2>'+n+'</h2><span class="m">'+s+'</span></a>').join('')+'</div>'
 else b='<div class="g">'+contactList()+'</div>'
-const f=rel>=0?around(rel):section==='discografia'?partLinks():section==='estudio'?filters():''
+const f=rel>=0?around(rel):section==='estudio'?filters():''
 return '<div class="p6"><header class="g"><div class="who">'+brand()+sub()+'</div>'+nav()+f+lang()+'</header><main>'+h1('sr')+b+'</main>'+foot()+'</div>'}}
 
 onhashchange=render;render()
