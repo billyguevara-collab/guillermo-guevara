@@ -137,12 +137,15 @@ else b='<div class="g">'+contactList()+'</div>'
 const f=rel>=0?around(rel):''
 return '<div class="p6"><header class="g"><div class="who">'+brand()+sub()+'</div>'+nav()+f+lang()+'</header><main>'+h1('sr')+b+'</main>'+foot()+'</div>'}}
 
-// Paletas [fondo, texto]. Cada clic en el menú elige una al azar, nunca la que está en pantalla. La primera es la de entrada.
+// Paletas [fondo, texto]. La primera es la de inicio: sale al entrar y al hacer clic en el nombre.
+// Cualquier otro enlace interno elige al azar entre las demás, nunca la que está en pantalla.
 const palettes=[['#0b3b40','#cdebdc'],['#dcdc7c','#000000'],['#f0892b','#000000'],['#e6b0bd','#24060f'],['#8db4e2','#000000'],['#a59bb3','#10041a'],['#a51d17','#ffdccf']]
 let palette=0
 document.addEventListener('click',e=>{
-if(e.metaKey||e.ctrlKey||e.shiftKey||!e.target.closest('nav a'))return
-palette=(palette+1+Math.floor(Math.random()*(palettes.length-1)))%palettes.length
+const link=e.target.closest('a[href^="#"]')
+if(!link||e.metaKey||e.ctrlKey||e.shiftKey)return
+const options=palettes.map((_,i)=>i).filter(i=>i&&i!==palette)
+palette=link.matches('.name')?0:options[Math.floor(Math.random()*options.length)]
 const [bg,ink]=palettes[palette],root=document.documentElement.style
 root.setProperty('--bg',bg);root.setProperty('--ink',ink)
 $('meta[name=theme-color]').content=bg})
