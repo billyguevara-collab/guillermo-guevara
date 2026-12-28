@@ -84,7 +84,7 @@ const lang=()=>'<div class="lang">'+['es','en'].map(l=>'<a lang="'+l+'" '+(en===
 const brand=()=>'<a class="name" href="'+to('noticias')+'">Guillermo Guevara</a>'
 const sub=()=>'<p class="role">'+T(role)+'</p>'
 const h1=(cls='')=>'<h1 class="'+cls+'">'+T(labels[menu.indexOf(section)])+'</h1>'
-const foot=()=>'<footer>© Guillermo Guevara</footer>'
+const foot=()=>'<footer>©</footer>'
 const partLinks=()=>'<div class="filters">'+['albumes','remixes'].map((s,j)=>'<a '+(tag===s?'aria-current="true" ':'')+'href="'+to('discografia-'+s)+'" data-t="'+T(parts[j])+'">'+T(parts[j])+'</a>').join('')+'</div>'
 const fields=i=>{const [y,,,label,format]=albums[i];return '<dl>'+[['Año|Year',y],['Sello|Label',T(label)],['Formato|Format',format],['Catálogo|Catalog',records[i]]].filter(x=>x[1]).map(([k,v])=>'<div><dt>'+T(k)+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'}
 const listen=i=>{const u=albums[i][5];return '<a class="go"'+ext(u)+'>'+T(u===24?'Escuchar en Internet Archive|Listen on Internet Archive':[13,18,22].includes(u)?'Escuchar en Bandcamp|Listen on Bandcamp':'Ver en Static Discos|View on Static Discos')+'</a>'}
