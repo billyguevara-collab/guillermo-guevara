@@ -61,3 +61,6 @@ body{background:var(--bg);color:var(--ink);font:400 clamp(16px,1.4vw,28px)/1.2 "
 @media(min-width:600px){[data-page=discografia] .f .c,[data-page=noticias] .f .c,[data-page=noticias] .f .c.w1{width:calc((100% + 16px)/4 - 16.05px)}}
 @media(min-width:600px) and (max-width:820px){[data-page=discografia] .f,[data-page=noticias] .f{column-gap:16px}}
 @media(max-width:599px){[data-page=noticias] .f .c.w1{width:calc(50% - 6.05px)}}
+
+/* El texto fijo de index.html es para buscadores y para quien no usa JavaScript: se oculta mientras carga el sitio */
+@media(scripting:enabled){#app>main{visibility:hidden}}
